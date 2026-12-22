@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pagepluck"
+version = "0.1.0"
+description = "A small, dependency-free web scraping toolkit for Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PagePluck Contributors" }]
+keywords = ["scraping", "crawler", "html", "css-selectors"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+pagepluck = "pagepluck.cli:main"
+
+[tool.setuptools]
+packages = ["pagepluck"]
