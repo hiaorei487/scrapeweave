@@ -3,14 +3,14 @@
 Runs fully offline against a bundled HTML snippet. To fetch a live page
 instead, swap the snippet for:
 
-    from pagepluck import Fetcher
+    from scrapeweave import Fetcher
     page = Fetcher().get("https://example.com")
 """
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # run from a source checkout
 
-from pagepluck import parse_html
+from scrapeweave import parse_html
 
 HTML = """
 <html><body>

@@ -2,7 +2,7 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from pagepluck import Fetcher, Spider
+from scrapeweave import Fetcher, Spider
 
 PAGES = {
     "/": '<html><head><title>Home</title></head><body>'

@@ -1,9 +1,9 @@
-# PagePluck
+# ScrapeWeave
 
-PagePluck is a small web scraping toolkit for Python that does the
+ScrapeWeave is a small web scraping toolkit for Python that does the
 common jobs — fetching pages, querying them with CSS selectors, crawling
 a site, and exporting what you found — using nothing but the standard
-library. If you can run Python 3.10+, you can run PagePluck; there is
+library. If you can run Python 3.10+, you can run ScrapeWeave; there is
 nothing else to install and nothing to compile.
 
 It is deliberately modest in scope. It will not execute JavaScript or
@@ -30,17 +30,15 @@ predictable behaviour, and an API you can hold in your head.
 
 ## Installation
 
-Once published to PyPI:
-
 ```bash
-pip install pagepluck
+pip install scrapeweave
 ```
 
-From source (works today):
+From source:
 
 ```bash
-git clone <your-fork-or-copy-of-this-repo>
-cd pagepluck
+git clone https://github.com/hiaorei487/scrapeweave.git
+cd scrapeweave
 pip install .
 ```
 
@@ -52,7 +50,7 @@ package is plain Python with no build step.
 Fetch one page and query it:
 
 ```python
-from pagepluck import Fetcher
+from scrapeweave import Fetcher
 
 page = Fetcher().get("https://example.com")
 print(page.status)                       # 200
@@ -64,7 +62,7 @@ Crawl a site with a spider. `parse` yields dicts (your items) and URL
 strings (pages to visit next):
 
 ```python
-from pagepluck import Spider
+from scrapeweave import Spider
 
 class TitleSpider(Spider):
     start_urls = ["https://example.com"]
@@ -83,12 +81,12 @@ print(items)
 
 ## Proxies and User-Agents
 
-Pass a list of proxies and PagePluck rotates through them, one per
+Pass a list of proxies and ScrapeWeave rotates through them, one per
 request. Bare `host:port` entries are treated as HTTP proxies; full
 URLs (including credentials) work too:
 
 ```python
-from pagepluck import Fetcher
+from scrapeweave import Fetcher
 
 fetcher = Fetcher(
     proxies=[
@@ -109,13 +107,13 @@ argument: `TitleSpider(fetcher=fetcher)`.
 
 ```bash
 # Print the text of every element matching a selector
-python -m pagepluck fetch https://example.com --css "h1::text"
+python -m scrapeweave fetch https://example.com --css "h1::text"
 
 # Crawl one level deep and list page titles
-python -m pagepluck crawl https://example.com --depth 1
+python -m scrapeweave crawl https://example.com --depth 1
 
 # Route requests through rotating proxies
-python -m pagepluck fetch https://example.com \
+python -m scrapeweave fetch https://example.com \
     --proxy http://proxy-a.example:8080 \
     --proxy http://proxy-b.example:8080
 ```
@@ -142,7 +140,7 @@ and can be queried further with their own `.css()`.
 
 This space is reserved for project sponsors.
 
-> **Your logo here** — interested in supporting PagePluck?
+> **Your logo here** — interested in supporting ScrapeWeave?
 > Reach out to the maintainers to reserve this spot.
 
 ## Roadmap
@@ -154,5 +152,5 @@ This space is reserved for project sponsors.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright (c) 2026 PagePluck
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 ScrapeWeave
 Contributors.

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pagepluck import export_csv, export_items, export_json, export_jsonl
+from scrapeweave import export_csv, export_items, export_json, export_jsonl
 
 ITEMS = [{"title": "A", "price": 3}, {"title": "B", "price": 5, "tag": "new"}]
 

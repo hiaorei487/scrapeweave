@@ -2,7 +2,7 @@ import io
 import unittest
 import urllib.error
 
-from pagepluck import Fetcher, FetchError
+from scrapeweave import Fetcher, FetchError
 
 
 class FakeResponse(io.BytesIO):

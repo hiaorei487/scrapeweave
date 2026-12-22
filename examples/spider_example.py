@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # run from a so
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from pagepluck import Spider
+from scrapeweave import Spider
 
 PAGES = {
     "/": '<title>Home</title><a href="/about">About</a>',

@@ -1,6 +1,6 @@
 import unittest
 
-from pagepluck import parse_html
+from scrapeweave import parse_html
 
 HTML = """
 <html><head><title>Demo</title></head><body>
